@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>영어 단어 퀴즈</title><style>body{font-family:Arial;max-width:800px;margin:20px auto;padding:20px;background:#f4f4f4}.card{background:#fff;padding:20px;border-radius:12px}textarea{width:100%;height:180px}button{padding:10px;margin:5px}.choice{display:block;width:100%;text-align:left;margin:6px 0}#quiz{display:none}</style></head><body><div class="card"><h2>영어 단어 퀴즈</h2><p>한 줄에 <b>영어,뜻</b> 형식으로 입력하세요.</p><textarea id="words">apple,사과
+book,책
+water,물</textarea><br><button onclick="start('mc')">객관식</button><button onclick="start('text')">주관식</button><div id="quiz"><h3 id="q"></h3><div id="choices"></div><input id="answer" style="display:none"><br><button onclick="check()">정답 확인</button><p id="result"></p><p id="score"></p></div></div><script>
+let data=[],i=0,s=0,m="";
+const sh=a=>a.sort(()=>Math.random()-0.5);
+function start(mode){m=mode;data=words.value.trim().split("\n").map(x=>x.split(","));i=0;s=0;quiz.style.display="block";next();}
+function next(){if(i>=data.length){q.innerHTML="끝! "+s+"/"+data.length;choices.innerHTML="";answer.style.display="none";return;}
+q.innerHTML=(i+1)+". "+data[i][0];result.innerHTML="";
+if(m=="mc"){answer.style.display="none";let c=[data[i][1]];while(c.length<4){let r=data[Math.floor(Math.random()*data.length)][1];if(!c.includes(r))c.push(r);}choices.innerHTML=sh(c).map(v=>"<button class=choice onclick=\"pick('"+v+"')\">"+v+"</button>").join("");}
+else{choices.innerHTML="";answer.style.display="block";answer.value="";}score.innerHTML="점수:"+s;}
+function pick(v){answer.value=v;check();}
+function check(){let ok=data[i][1],u=answer.value.trim();result.innerHTML=u==ok?"✅ 정답":"❌ 정답:"+ok;if(u==ok)s++;i++;setTimeout(next,700);}
+</script></body></html>
